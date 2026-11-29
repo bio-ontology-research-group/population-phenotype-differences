@@ -53,7 +53,8 @@ def main():
             ax.set_xlabel(title);ax.text(-.04,1.02,letter,transform=ax.transAxes,fontweight='bold',fontsize=11)
         axes[0].set_yticks([0,1],['One individual\nin each output','All publications'])
         axes[1].set_yticks([0,1],[])
-        fig.text(.54,.02,'Full text minus abstract; publication bootstrap 95% intervals. Clinical validation pending.',ha='center',fontsize=7)
+        #fig.text(.54,.02,'Full text minus abstract; publication bootstrap 95% intervals. Clinical validation pending.',ha='center',fontsize=7)
+        fig.text(.54,.02,'Full text minus abstract; publication bootstrap 95% intervals.',ha='center',fontsize=7)
         fig.subplots_adjust(left=.2,right=.98,bottom=.3,top=.86,wspace=.3)
         fig.savefig(out/'paired_source_effects.pdf',bbox_inches='tight');fig.savefig(out/'paired_source_effects.png',dpi=180,bbox_inches='tight')
 
