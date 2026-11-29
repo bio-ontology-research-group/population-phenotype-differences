@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the independent-review dataset for archiving (results/v5/review_dataset).
 
-Joins the two reviewers' returned sheets with the document key and the publication metadata, adds the pipeline
+Joins the two reviewers' returned sheets with the document key and the publication metadata, adds the workflow
 output for the same documents, and writes tab-separated tables with a Frictionless data package descriptor
 (datapackage.json), a README and the reviewer protocol.  Source documents are not copied: each document is
 identified by PMID, PMCID and DOI, and only the phrases the reviewers cited are included.
@@ -82,7 +82,7 @@ def main():
                 r = {k: clean(v) for k, v in r.items() if k}
                 if any(r.values()): A.append({"reviewer": code, **r})
     tables["findings"], tables["patients"], tables["frequencies"], tables["document_assessments"] = F, P, Q, A
-    # pipeline output for the same documents
+    # workflow output for the same documents
     sel = {x["key"]: x for x in map(json.loads, open(Path(a.mapping) / "selected.jsonl"))}
     phr = {x["key"]: x for x in map(json.loads, open(Path(a.mapping) / "phrases.jsonl"))} if (Path(a.mapping) / "phrases.jsonl").exists() else {}
     doc_of = {f"{k['pmid']}:{k['gene']}:{k['source']}": d for d, k in key.items()}; G = []
@@ -93,7 +93,7 @@ def main():
         G.append({"document_id": d, "patient_label": clean(str(m.get("patient_label") or "")), "unit": m.get("unit") or "", "status": m["status"],
                   "phrase": clean(phr.get(m["phrase_key"], {}).get("text") or phr.get(m["phrase_key"], {}).get("phrase") or ""), "evidence": clean(m.get("evidence")),
                   "hpo_id": h, "hpo_label": lab, "finding_class": tc.get(h, "")})
-    tables["pipeline_findings"] = G
+    tables["workflow_findings"] = G
     C = [{"hpo_id": h, "hpo_label": names.get(h, ""), "finding_class": tc[h]} for h in sorted({r["hpo_id"] for r in F + G if r["hpo_id"] and r["hpo_id"] in tc})]
     tables["finding_classes"] = C
 
@@ -103,8 +103,8 @@ def main():
      "patients": {"reviewer": "Reviewer code.", "row": "Row number in the returned sheet.", "document_id": "Document reviewed.", "patient_label": "Label of the patient or aggregate.", "unit": "individual or aggregate.", "number_of_patients": "Number of patients the row describes.", "diagnosis": "Diagnosis as stated.", "causal_gene": "Causal gene as entered.", "variant": "Variant as reported.", "allelic_state": "Allelic state as entered.", "ancestry": "Stated ancestry or origin.", "care_country": "Country in which the patient was cared for.", "care_evidence": "Text supporting the care country.", "identity_evidence": "Text identifying the patient.", "notes": "Reviewer's notes."},
      "frequencies": {"reviewer": "Reviewer code.", "row": "Row number in the returned sheet.", "document_id": "Document reviewed.", "phenotype": "Phenotype as stated.", "hpo_id": "HPO identifier as entered.", "hpo_label": "Primary label in the HPO release, if the identifier resolves.", "affected": "Number of patients with the phenotype, as entered.", "assessed": "Number of patients assessed, as entered.", "cohort_definition": "Cohort to which the frequency refers.", "age_range": "Age range, as entered.", "source_locator": "Location in the document.", "overlap_notes": "Notes on overlap with other cohorts.", "notes": "Reviewer's notes."},
      "document_assessments": {"reviewer": "Reviewer code.", "document_id": "Document reviewed.", "target_gene": "Gene as entered.", "assessment_complete": "Whether the reviewer completed the document.", "source_incomplete": "Whether the reviewer judged the supplied text incomplete.", "notes": "Reviewer's notes."},
-     "pipeline_findings": {"document_id": "Document processed.", "patient_label": "Patient label in the model output.", "unit": "individual or aggregate.", "status": "present or absent (explicitly excluded), as returned by the model.", "phrase": "Extracted phrase.", "evidence": "Text the model cited as evidence.", "hpo_id": "HPO class selected by the mapping procedure (empty if unmapped).", "hpo_label": "Primary label of hpo_id.", "finding_class": "Finding class of hpo_id used in the study."},
-     "finding_classes": {"hpo_id": "HPO class occurring in the findings or pipeline_findings table.", "hpo_label": "Primary label.", "finding_class": "Class assigned once per HPO class: symptom_history, clinical_exam, laboratory, imaging, physiological_test, pathology or mixed."}}
+     "workflow_findings": {"document_id": "Document processed.", "patient_label": "Patient label in the model output.", "unit": "individual or aggregate.", "status": "present or absent (explicitly excluded), as returned by the model.", "phrase": "Extracted phrase.", "evidence": "Text the model cited as evidence.", "hpo_id": "HPO class selected by the mapping procedure (empty if unmapped).", "hpo_label": "Primary label of hpo_id.", "finding_class": "Finding class of hpo_id used in the study."},
+     "finding_classes": {"hpo_id": "HPO class occurring in the findings or workflow_findings table.", "hpo_label": "Primary label.", "finding_class": "Class assigned once per HPO class: symptom_history, clinical_exam, laboratory, imaging, physiological_test, pathology or mixed."}}
     enum = {"source": ["abstract", "fulltext"], "regional_group": REGIONS, "reviewer": list(REV)}
     res = []
     for name, rows in tables.items():
@@ -126,7 +126,7 @@ def main():
         print(name, len(rows))
     z = zipfile.ZipFile(R / "Paul_source_validation.zip"); (out / "protocol.txt").write_bytes(z.read("Paul/protocol.txt"))
     pkg = {"name": "independent-review-of-phenotype-extraction", "title": "Independent review of phenotype extraction from 20 rare disease case reports",
-           "description": "Two reviewers independently recorded patients, phenotypic findings (HPO), observation basis and frequency statements in the abstract and full text of 20 case reports, blind to model output and regional assignment; with the automated pipeline output for the same documents.",
+           "description": "Two reviewers independently recorded patients, phenotypic findings (HPO), observation basis and frequency statements in the abstract and full text of 20 case reports, blind to model output and regional assignment; with the automated workflow output for the same documents.",
            "version": "1.0.0", "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "Creative Commons Attribution 4.0"}],
            "contributors": [{"title": "Paul N. Schofield", "role": "author", "path": "https://orcid.org/0000-0002-5111-7263", "organization": "Department of Physiology, Development and Neuroscience, University of Cambridge, United Kingdom"},
                             {"title": "Marwa Abdelhakim", "role": "author", "path": "https://orcid.org/0000-0001-6816-2119", "organization": "King Abdullah University of Science and Technology, Thuwal, Saudi Arabia"}],

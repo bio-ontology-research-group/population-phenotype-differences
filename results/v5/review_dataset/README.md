@@ -38,7 +38,7 @@ inter-annotator agreement.
   without an HPO class. Reviewer `PNS` returned no frequency or document-assessment sheet.
 - Reviewer `MA` extracted the findings of 27 documents manually, started from findings pre-populated
   by ChatGPT (OpenAI) for the other 13, and used ChatGPT to check HPO mappings. ChatGPT was not part
-  of the pipeline whose output is in `pipeline_findings.tsv`.
+  of the workflow whose output is in `workflow_findings.tsv`.
 - Version history: reviewer `MA` corrected the document identifier of 19 findings (D038 to D004)
   on 2026-11-26; this dataset contains the corrected sheet.
 - HPO release: 2026-01-08 (`http://purl.obolibrary.org/obo/hp/releases/2026-01-08/hp.obo`).
@@ -56,7 +56,7 @@ values, keys and a SHA-256 checksum per file.
 | `patients.tsv` | 90 | Patients and aggregates recorded by the reviewers |
 | `frequencies.tsv` | 91 | Frequency statements (reviewer MA) |
 | `document_assessments.tsv` | 40 | Completeness of each document (reviewer MA) |
-| `pipeline_findings.tsv` | 614 | Automated extraction and HPO mapping for the same documents |
+| `workflow_findings.tsv` | 614 | Automated extraction and HPO mapping for the same documents |
 | `finding_classes.tsv` | 758 | Finding class assigned to each HPO class in the study |
 | `protocol.txt` | | Reviewer instructions |
 | `datapackage.json` | | Machine-readable description of all tables |

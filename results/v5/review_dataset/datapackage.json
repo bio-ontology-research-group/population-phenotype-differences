@@ -1,7 +1,7 @@
 {
  "name": "independent-review-of-phenotype-extraction",
  "title": "Independent review of phenotype extraction from 20 rare disease case reports",
- "description": "Two reviewers independently recorded patients, phenotypic findings (HPO), observation basis and frequency statements in the abstract and full text of 20 case reports, blind to model output and regional assignment; with the automated pipeline output for the same documents.",
+ "description": "Two reviewers independently recorded patients, phenotypic findings (HPO), observation basis and frequency statements in the abstract and full text of 20 case reports, blind to model output and regional assignment; with the automated workflow output for the same documents.",
  "version": "1.0.0",
  "licenses": [
   {
@@ -511,8 +511,8 @@
    }
   },
   {
-   "name": "pipeline-findings",
-   "path": "pipeline_findings.tsv",
+   "name": "workflow-findings",
+   "path": "workflow_findings.tsv",
    "format": "tsv",
    "mediatype": "text/tab-separated-values",
    "encoding": "utf-8",
@@ -603,7 +603,7 @@
      {
       "name": "hpo_id",
       "type": "string",
-      "description": "HPO class occurring in the findings or pipeline_findings table.",
+      "description": "HPO class occurring in the findings or workflow_findings table.",
       "rdfType": "http://purl.obolibrary.org/obo/HP_0000001",
       "constraints": {
        "pattern": "(HP:[0-9]{7})?"
