@@ -36,6 +36,8 @@ inter-annotator agreement.
   references, not a consensus.
 - For document D038 (an abstract) reviewer `MA` recorded no finding and reviewer `PNS` one finding
   without an HPO class. Reviewer `PNS` returned no frequency or document-assessment sheet.
+- Reviewer `PNS` pre-populated the sheets for all 40 documents with Claude (Anthropic) and then
+  checked every entry against the document, correcting, deleting and adding findings.
 - Reviewer `MA` extracted the findings of 27 documents manually, started from findings pre-populated
   by ChatGPT (OpenAI) for the other 13, and used ChatGPT to check HPO mappings. ChatGPT was not part
   of the workflow whose output is in `workflow_findings.tsv`.
