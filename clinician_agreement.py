@@ -26,6 +26,7 @@ from clinician_validation import TEST, BED, BASIS, POPS, grp, kappa, boot_kappa
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for k in ("a", "b", "key", "mapping", "termclass", "obo", "out"): ap.add_argument("--" + k, required=True)
+    ap.add_argument("--documents", help="comma-separated document ids; restrict the comparison to these")
     a = ap.parse_args(); sys.setrecursionlimit(100000); rng = np.random.default_rng(7)
     terms, alt = parse_obo(a.obo); anc = {}
 
@@ -45,6 +46,7 @@ def main():
         for x in map(json.loads, open(f)):
             if x.get("class"): tc[x["id"]] = x["class"]
     key = {r["document_id"]: r for r in csv.DictReader(open(a.key))}
+    if a.documents: key = {d: key[d] for d in a.documents.split(",")}
 
     def load(f):
         st = collections.defaultdict(dict); ba = collections.defaultdict(lambda: collections.defaultdict(set))

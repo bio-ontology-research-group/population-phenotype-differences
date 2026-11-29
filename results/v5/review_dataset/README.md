@@ -39,10 +39,13 @@ inter-annotator agreement.
 - Reviewer `PNS` pre-populated the sheets for all 40 documents with Claude Opus 5.5 (Anthropic) and then
   checked every entry against the document, correcting, deleting and adding findings.
 - Reviewer `MA` extracted the findings of 27 documents manually, started from findings pre-populated
-  by ChatGPT (OpenAI) for the other 13, and used ChatGPT to check HPO mappings. ChatGPT was not part
-  of the workflow whose output is in `workflow_findings.tsv`.
+  by the OpenAI model `gpt-6.1-sol` (accessed through Codex, 2026-11-22) for the other 13 (D003, D005,
+  D010, D011, D018, D023, D025, D026, D027, D032, D033, D034, D035), and used the same model to check
+  HPO mappings.
 - Version history: reviewer `MA` corrected the document identifier of 19 findings (D038 to D004)
-  on 2026-11-26; this dataset contains the corrected sheet.
+  on 2026-11-26; this dataset contains the corrected sheet. In addition, ten findings of reviewer
+  `MA` that carried the identifier of an adjacent document were assigned to the document that
+  contains their source phrase (four from D011 to D010; six from D006, D007 and D008 to D005).
 - HPO release: 2026-01-08 (`http://purl.obolibrary.org/obo/hp/releases/2026-01-08/hp.obo`).
 
 ## Files
