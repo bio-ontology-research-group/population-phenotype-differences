@@ -47,7 +47,7 @@ def main():
     src = [("Phenopacket Store", "9,517 cases", "curated from full text"),
            ("PMC-Patients", "6,792 cases", "full-text patient summaries"),
            ("PubMed abstracts", "45,911 cases", "case-report abstracts"),
-           ("Saudi and US cohorts", "3,978 entries", "clinical records as ranking queries")]
+           ("Saudi and US cohorts", "3,978 entries", "2,700 clinical, 1,278 literature")]
     y = H - 9
     for name, n, d in src:
         y -= 15.5; box(ax, 1, y, 40, 13.5)

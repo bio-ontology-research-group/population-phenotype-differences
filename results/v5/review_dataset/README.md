@@ -45,7 +45,9 @@ inter-annotator agreement.
 - Version history: reviewer `MA` corrected the document identifier of 19 findings (D038 to D004)
   on 2026-11-26; this dataset contains the corrected sheet. In addition, ten findings of reviewer
   `MA` that carried the identifier of an adjacent document were assigned to the document that
-  contains their source phrase (four from D011 to D010; six from D006, D007 and D008 to D005).
+  contains their source phrase (sheet rows 693, 704, 712 and 717 from D011 to D010; rows 726 to 728
+  and 738 to 740 from D006, D007 and D008 to D005); the reviewer confirmed the corrections on
+  2026-11-29.
 - HPO release: 2026-01-08 (`http://purl.obolibrary.org/obo/hp/releases/2026-01-08/hp.obo`).
 
 ## Files
