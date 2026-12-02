@@ -2,7 +2,9 @@
 
 Reproducibility package for the case-to-case analysis of population-specific
 phenotype differences in published and clinical Mendelian disease cases
-(Althagafi, Abdelhakim, Schofield, Hoehndorf; manuscript in preparation).
+(Althagafi, Abdelhakim, Schofield, Hoehndorf: "The phenotypic evidence used for rare
+disease gene identification varies with patient healthcare setting").
+Archived release: https://doi.org/10.5281/zenodo.24740669.
 Cases are compared with each other, within gene, never with a disease profile
 from OMIM or HPOA. Population differences are separated from provenance
 (curation corpus, reporting group, author region) by permuting between
